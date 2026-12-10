@@ -1,6 +1,6 @@
 # Paper items and displays (LoM)
 
-Load when the ask is a **custom look**, **animated model**, a **new item a player can hold**, a **server resource pack**, or **ItemDisplay** place/orient. Prefer the matching branch; leave `src/` alone when `run/` or a data component is enough.
+Load when the ask is a **custom look**, **animated model**, a **new item a player can hold**, a **server resource pack**, or **ItemDisplay** place/orient, or how an item looks **in an item frame or on the ground**. Prefer the matching branch; leave `src/` alone when `run/` or a data component is enough.
 
 ## Animation: prefer ModelEngine
 
@@ -61,6 +61,36 @@ The steps for a new item a player can hold. The rules behind them are under iden
 6. **Behaviour**: clicks through `MagicItemClickEvent`; repeated work for holders through `SneakyItemsAPI.whileHolding` / `whileCarrying` (see [carried-item reactions](./sneakyutils.md#shared-triggers-and-passive-replacement)); one-per-player, no-containers or unique-serial limits through `SneakyItemsAPI.itemRules`. The SneakyItems README documents each.
 7. **Existing copies**: if the item already exists in the world without the stamp, register `registerLegacyKey` or `registerLegacyPattern` next to the definition.
 8. **Model**: the `item-model` must exist in the resource pack ([Custom look](#custom-look)).
+9. **On the ground and in item frames**: set the model's `fixed` view and the item's ground scale ([below](#on-the-ground-and-in-item-frames)).
+
+### On the ground and in item frames
+
+Every magic item must look right in an item frame and on the ground, and be the same size on the ground as in a hand. SneakyGroundItems shows a dropped or placed item as an `ItemDisplay` with the `FIXED` transform, the same view an item frame uses, tipped flat on a floor. **What it looks like in a frame is what it looks like on the ground**, so check it in a frame on a wall (a glass block shows clipping best).
+
+**1. The model's `fixed` display** (blueprint `display.fixed`, or `display.fixed` in the item model JSON):
+
+- In a frame, the model's −Z faces the viewer and +Z points into the wall; on the floor, −Z faces up. The frame plane is the model's centre (8, 8, 8).
+- A model built **facing the viewer** (thin front to back: a sign, a card, a flat 2D item) keeps the usual `rotation: [0, 180, 0]` or `[0, 0, 0]`, whichever shows its front.
+- A model built **standing on its base** (its bottom at y = 0, like a thing on a table: food, a figurine, a bottle) must be tipped over and lifted so its bottom rests on the frame:
+
+  ```json
+  "fixed": { "rotation": [-90, 180, 0], "translation": [0, 0, -8 * S], "scale": [S, S, S] }
+  ```
+
+  `S` is the fixed scale. With the bottom at `minY` instead of 0, the lift is `-(8 - minY) * S`. Both signs matter: `90` shows it upside down and a positive lift sinks it into the block. Generators write this for every standing item.
+
+**2. The ground size** (`pdc-permanent` on the magic item, read by SneakyGroundItems; defaults 0.5 and 2.0):
+
+```yaml
+    pdc-permanent:
+      grounditem_min_scale: "0.61"   # thirdperson_righthand scale / fixed scale
+      grounditem_max_scale: "1.2"    # a full stack; about twice the minimum
+```
+
+- `grounditem_min_scale` is the size of one item on the ground. Set it to the model's `thirdperson_righthand` scale divided by its `fixed` scale, so one item on the ground is as big as in a player's hand.
+- `grounditem_max_scale` is a full stack. Use about twice the minimum; for an item with `max-stack-size: 1`, set it equal to the minimum.
+
+Reference: the SneakyHorses treats (`tools/pony-assets/pieces_treats.py`, `magic-items.yml`), confirmed in game by Rob 2026-12-10.
 
 ### Lore
 
