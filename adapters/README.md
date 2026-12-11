@@ -27,7 +27,7 @@ Candidate: repository `AGENTS.md` containing the bootstrap and local facts. Offi
 
 ## Cursor
 
-Candidate: project `.cursor/rules/team-policy.mdc` with `alwaysApply: true` pointing at `AGENTS.md` (which holds the managed bootstrap), or an inline bootstrap. The [canonical rule](examples/cursor-rule.mdc) sits outside `.cursor/rules/`, so it is inert in this repository. Keep optional testing procedures conditional. Avoid installing both paths with duplicated/conflicting policy.
+Candidate: project `.cursor/rules/team-policy.mdc` with `alwaysApply: true` pointing at `AGENTS.md` (which holds the managed bootstrap). The [canonical rule](examples/cursor-rule.mdc) sits outside `.cursor/rules/`, so it is inert in this repository. Keep optional testing procedures conditional.
 
 ## Claude Code
 
