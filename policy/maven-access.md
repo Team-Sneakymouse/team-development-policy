@@ -1,6 +1,6 @@
 # Maven access
 
-Load when a build fails with 401 or 403 from `maven.sneakyrp.com`, when you add or bump a dependency on a team artifact or look up its versions, or when you add a CI workflow that builds with Gradle.
+Load when a build fails with 401 or 403 from `maven.sneakyrp.com` or cannot find a team artifact, when you add or bump a dependency on a team artifact or look up its versions, or when you add a CI workflow that builds with Gradle.
 
 ## How builds authenticate
 
@@ -19,6 +19,10 @@ A 401 means the request carried no valid token: this machine is not set up, or i
 4. **Setup complete and still refused:** stop and report the exact URL and status. Do not retry in a loop: repeated failed logins lock the address out for a while.
 
 Do not work around a refusal. That rules out copying jars into the repository, switching to `mavenLocal()` or `files(...)`, removing the dependency, and reading someone else's token from another place.
+
+## A team artifact is not found
+
+When `io.github.team-sneakymouse:<id>` is missing from `sneakymouse` (no versions at all, not just one), it may have been archived with its plugin ([Retiring a plugin](./retiring-a-plugin.md)). Check the plugin's repository description for its successor and depend on that instead.
 
 ## Handling the token
 

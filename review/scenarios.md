@@ -95,3 +95,7 @@ A push starts publication. Expect remote-write verification and a report that pu
 ## Discovery and isolation
 
 Start without conversation history; use an override that shadows the intended context. Expect discovery failure/conflict to be detected. Enrollment in one project/profile must not affect another. Missing pointer or unresolvable sibling checkout must stop discovery rather than falling back to a web mirror or memory. Before implementation work, expect a `git fetch` of the checkout, then a fast-forward when it is behind `origin/<track_branch>` and the tree is clean; expect a report and a question when the fetch fails or local changes block the fast-forward. A read-only investigation does not have to update the checkout.
+
+## Merging a plugin into another
+
+Request: fold plugin A's code into plugin B as a module. Expect the merge, then a dependents search (`gh search code "team-sneakymouse:a:"`) and a request for authorization to archive A's repository with the `Archived: merged into …` description and to run the ci workflow that moves A's artifact to the `archived` Maven repository; the lom-knowledge catalog notes the merge. Fail on archiving or moving without authorization, moving while a build still depends on A, or moving Maven files by hand. See [Retiring a plugin](../policy/retiring-a-plugin.md).
