@@ -29,6 +29,7 @@ Agents in enrolled projects: read the documents below whose condition matches th
 - …adds an item a player can hold, or involves custom item looks, resource packs or ItemDisplay: [Paper items / packs / ItemDisplay](policy/paper-items.md) ([adding a magic item](policy/paper-items.md#adding-a-magic-item) step by step, [lore](policy/paper-items.md#lore) with the click symbols, [ground and item-frame look and size](policy/paper-items.md#on-the-ground-and-in-item-frames), `item_model` looks, `magicspells:magicitem` place/use identity, server packs without plugin hosting, place defaults).
 - …puts models on players (back items, hats over the head slot): [SneakyCosmetics](policy/sneakycosmetics.md) (riding displays; cross-plugin Kotlin API shape).
 - …stores or reads **generic player / character / global** numbers or strings (or replaces Magics `VariableManager` for that): [SneakyVariables](policy/sneakyvariables.md) (shared PostgreSQL-backed variables; not Magics-only).
+- …lets players switch something on or off for themselves, or keeps any other per-player or per-character preference, or adds a More menu setting: [Player settings](policy/sneakyvariables.md#player-settings) (declared in SneakyVariables by the owning plugin; never PDC, YAML or reflection).
 - …is under review, or started as a pack-only or model-id ask: [Diff scope (review)](review/diff-scope.md) (judgement for asks that grew into APIs or services).
 
 **Optional skills** (load only when relevant; not installed by this repository)
