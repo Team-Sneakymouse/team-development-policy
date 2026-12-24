@@ -12,7 +12,7 @@ Load when a Paper plugin puts a **model on a player** that isn't in an equipment
 ## What SneakyCosmetics owns (do not reimplement)
 
 - Spawning a non-persistent display, mounting it, and its cleanup on quit/disable.
-- Keeping it on: remount after a teleport/dismount, respawn after a world change or removal; leave it alone while it rides something else (SneakyUtils' camera watch moves riders onto the watcher's body).
+- Keeping it on: it rides along on teleports and world changes ([teleports and riders](./paper-conventions.md)); remount after a dismount, respawn after a death or removal; leave it alone while it rides something else (SneakyUtils' camera watch moves riders onto the watcher's body).
 - Turning: the **display's own yaw** (eased by its teleport duration) with the transformation in that frame. Do not rotate a display about the player by putting the yaw into the transformation's rotation: the client eases translation in a straight line and rotation round an arc, so offset models cut through the body on fast turns.
 - The client's **body-yaw** rule (`BodyTracker`; the server's player body yaw does not match what clients draw) and the head-slot nod math.
 - Not drawing it while the wearer is dead, invisible, a spectator, or lying/swimming/gliding (`hideLying`), and per-viewer visibility: hidden from viewers who can't see the wearer and from the wearer unless `showToWearer` (default off for head items).
