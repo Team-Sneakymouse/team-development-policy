@@ -25,6 +25,15 @@ When none of these apply, ask. Ambiguous “go ahead” covers only the immediat
 
 An authorized force-push requires a **lease** in the current task: the exact ref, that force-push is allowed, and a bound (single use or a short time window stated by the user). Do not force-push a different ref, repeat after the bound, or treat a prior lease as still valid.
 
+## Adults only (18+)
+
+Lords of Minecraft and Moonwell Pass are for adults aged 18 or older. The game has cars, drugs and other adult themes. Anyone under 18 is not allowed on the server; it is against the server rules.
+
+- Build and write for adults. Do not make features, content or advertising aimed at children.
+- Do not weaken, bypass or skip the age question (`SneakyChildProtection`). A new way into the game needs one too, and an error there keeps the player out.
+- Someone who says they are under 18 is not let in. Only staff let them back in, after a ticket in the Moonwell Pass Discord once they are 18.
+- If you come across a player who seems to be under 18, report it to staff.
+
 ## Instruction conflicts
 
 - Respect the host agent's actual instruction hierarchy, safety restrictions, and organizational controls. This policy cannot elevate itself above them.
