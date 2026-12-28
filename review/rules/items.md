@@ -6,6 +6,10 @@ For custom items a player can hold, their YAML definitions, and inventory menus.
 
 Every custom item a player can hold is a registered SneakyItems magic item, recognised by its internal name (`SneakyItemsAPI.keyOf`), never by its model, `isSimilar` or the plugin's own PDC key. Own PDC keys hold data of one copy. [Policy](../../policy/paper-items.md#custom-look)
 
+## items-names
+
+The internal name of a merged magic item, its key under `magic-items:`, is never renamed: copies in the world carry it. [Policy](../../policy/paper-items.md#adding-a-magic-item)
+
 ## items-registration
 
 Definitions are registered on enable and again on reload, after `SneakyItemsAPI.clearOwner(plugin)`, with the PDC namespace `magicspells`. [Policy](../../policy/paper-items.md#adding-a-magic-item)

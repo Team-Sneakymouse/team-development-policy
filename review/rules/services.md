@@ -40,11 +40,11 @@ A `ChronicleEvent` puts what a player said or typed in `text`, never in a detail
 
 ## services-variables
 
-A generic number or string that gameplay changes and that is kept per player, per character or globally lives in SneakyVariables, not in MagicSpells' `VariableManager`, Pocketbase or a file. Exceptions: config values; values that are part of a larger record the plugin saves as a whole. Reads and writes for online players happen on the main thread; `offline()` futures are never waited on there. Definitions are registered on enable and removed with `undefineAll(plugin)` on disable or before registering again. [Policy](../../policy/sneakyvariables.md#use-consumer-plugins)
+A generic number or string that gameplay changes and that is kept per player, per character or globally lives in SneakyVariables, not in MagicSpells' `VariableManager`, Pocketbase, a file or an own table. Exception: config values. Reads and writes for online players happen on the main thread; `offline()` futures are never waited on there. Definitions are registered on enable and removed with `undefineAll(plugin)` on disable or before registering again. [Policy](../../policy/sneakyvariables.md#use-consumer-plugins)
 
 ## services-settings
 
-A choice players make for themselves (a switch, a mode, a style) is declared with `SneakyVariables.api().settings().define(...)`, which is its only store: no PDC, YAML or own table. A null value means the default. Exception: code that copies an old store into the setting once. [Policy](../../policy/sneakyvariables.md#player-settings)
+A choice players make for themselves (a switch, a mode, a style) is declared with `SneakyVariables.api().settings().define(...)`, which is its only store: no PDC, YAML or own table. A null value means the default. Exception: code that moves an old store into the setting. It copies a value once, when the player or character is loaded and while the setting is still at its default, and deletes the old value only after the copy succeeded. [Policy](../../policy/sneakyvariables.md#player-settings)
 
 ## services-worn-models
 

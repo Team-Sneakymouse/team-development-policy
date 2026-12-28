@@ -20,7 +20,7 @@ Boss bars are never yellow, by default or through config (reject it or fall back
 
 ## paper-teleport
 
-A player is teleported with a plain `teleport` or `teleportAsync`: no eject, dismount, retry, remount or `TeleportFlag.EntityState` around it. Riders come along on every server. Exception: a plugin whose rider must stay behind takes it off in a `PlayerTeleportEvent` handler when the two worlds differ. [Policy](../../policy/paper-conventions.md#teleports-and-riders)
+A player is teleported with a plain `teleport` or `teleportAsync`: no eject, dismount, retry, remount or `TeleportFlag.EntityState` around it. Riders come along on every server. Exception: a plugin whose rider must stay behind takes it off in a `PlayerTeleportEvent` handler with priority `MONITOR` and `ignoreCancelled = true` when the two worlds differ. [Policy](../../policy/paper-conventions.md#teleports-and-riders)
 
 ## paper-build-protection
 
@@ -28,7 +28,7 @@ Before a player places, removes or uses a plugin's own thing in the world, the p
 
 ## paper-stable-ids
 
-Merged ids stay as they are: `lom:` item model ids, PDC keys, magic item internal names, `ChronicleEvent` types, player setting ids. Exception: a model id or PDC key may change with a migration, or while the old one still works. [Policy](../../policy/paper-conventions.md#stable-ids), [items](../../policy/paper-items.md#adding-a-magic-item), [events](../../policy/sneakyutils.md#reporting-gameplay-events), [settings](../../policy/sneakyvariables.md#player-settings)
+Merged ids stay as they are: `lom:` item model ids, PDC keys, `ChronicleEvent` types, player setting ids. Exception: a model id or PDC key may change with a migration, or while the old one still works. [Policy](../../policy/paper-conventions.md#stable-ids), [events](../../policy/sneakyutils.md#reporting-gameplay-events), [settings](../../policy/sneakyvariables.md#player-settings)
 
 ## paper-character-names
 
