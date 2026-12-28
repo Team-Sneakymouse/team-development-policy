@@ -4,7 +4,7 @@ For Gradle files, GitHub workflows and plugin descriptors. "Team artifacts" are 
 
 ## build-maven-url
 
-Build files and workflows use `https://maven.sneakyrp.com/sneakymouse`, not the old `/releases`. [Policy](../../policy/next-change.md#maven-repository-url-releases-becomes-sneakymouse)
+Build files and workflows use `https://maven.sneakyrp.com/sneakymouse`, not the old `/releases`. [Policy](../../policy/maven-access.md#how-builds-authenticate)
 
 ## build-credentials
 
