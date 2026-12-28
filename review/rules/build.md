@@ -20,7 +20,7 @@ A workflow that builds with Gradle calls the shared workflow of `Team-Sneakymous
 
 ## build-runtime-dependency
 
-A team plugin used from code is a `compileOnly` dependency (`testImplementation` for tests), not bundled, and is declared in the plugin descriptor: in `paper-plugin.yml` under `dependencies: server:` with `join-classpath: true`, in `plugin.yml` under `depend` or `softdepend`. This is about plugins: a library that isn't one may be bundled. [Policy](../../policy/sneakyutils.md#use-consumer-plugins), [dependencies](../../policy/paper-conventions.md#plugin-dependencies)
+A team plugin used from code is a `compileOnly` dependency (`testImplementation` for tests), not bundled, and is declared in the plugin descriptor: in `paper-plugin.yml` under `dependencies: server:` with `join-classpath: true`, in `plugin.yml` under `depend` or `softdepend`. The same goes for a plugin whose classes are looked up with a plain `Class.forName("...")`. This is about plugins: a library that isn't one may be bundled. [Policy](../../policy/sneakyutils.md#use-consumer-plugins), [dependencies](../../policy/paper-conventions.md#plugin-dependencies)
 
 ## build-load-order
 

@@ -70,7 +70,7 @@ Use SneakyUtils `PlayerUtil.canTarget(player)` for who may be hit, pulled, drain
 
 Class access and load order are two things in `paper-plugin.yml`: `join-classpath: true` lets you use the other plugin's classes, `load` asks Paper for an order. Every order between two plugins can become part of a loop with others, and Paper sometimes crashes on a loop ("Circular plugin loading detected"). So ask for an order only where startup or shutdown needs it.
 
-- **Declare every plugin whose classes you use**, with `join-classpath: true`. Without the entry the class is missing at runtime (`NoClassDefFoundError`), or it is found only because some other dependency happens to declare it, until that one changes.
+- **Declare every plugin whose classes you use**, with `join-classpath: true`. Without the entry the class is missing at runtime (`NoClassDefFoundError`), or it is found only because some other dependency happens to declare it, until that one changes. This goes for `Class.forName("...")` too. The shared publish workflow fails a build that uses an undeclared plugin's classes and prints the lines to add ([class access](https://github.com/Team-Sneakymouse/ci#class-access)).
 - **Another feature plugin** gets this entry by default:
 
   ```yaml
