@@ -32,7 +32,7 @@ Merged ids stay as they are: `lom:` item model ids, PDC keys, `ChronicleEvent` t
 
 ## paper-character-names
 
-Text players see names other players by `PlayerUtil.getCharacterName(player)`, called on the server thread and inserted as literal text, not by `player.name`. Exceptions: admin and moderation tools, and command auto-completion. [Policy](../../policy/sneakyutils.md#player-facing-character-names)
+Text players see names other players by `PlayerUtil.getCharacterName(player)`, called on the server thread and inserted as literal text, not by `player.name`. Where the Minecraft name must not show, a default is passed: `getCharacterName(player, "Unknown")`. Exceptions: admin and moderation tools, and command auto-completion. [Policy](../../policy/sneakyutils.md#player-facing-character-names)
 
 ## paper-reflection
 
