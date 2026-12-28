@@ -16,6 +16,7 @@ Agents in enrolled projects: read the documents below whose condition matches th
 
 - …creates a new plugin repository: [Starting a new plugin](policy/new-plugin.md) (current EmptyPlugin, rename script, stale-copy refusals).
 - …merges a plugin into another repository, replaces it, renames its artifact id, or retires it: [Retiring a plugin](policy/retiring-a-plugin.md) (archive the repository, move the Maven artifact with the ci workflow, dependents check, lom-knowledge note).
+- …replaces a plugin's `plugin.yml` with a `paper-plugin.yml`: [Converting a plugin.yml plugin](policy/converting-plugin-yml.md) (commands in code, class access and load order from the code, what to compare).
 - …fails to build with 401 or 403 from `maven.sneakyrp.com` or cannot find a team artifact, adds or bumps a dependency on a team artifact, or adds a CI workflow that builds with Gradle: [Maven access](policy/maven-access.md) (how builds get their read token, what to do when it is missing, what never goes into a build file, which version to pick).
 - …changes behaviour, or you need to classify its risk or decide on checks and tests: [Scope and testing](policy/scope-and-testing.md) (proportional verification, risk examples, test implementation).
 - …is nontrivial or multi-step: [Development workflow](workflows/development.md) (lightweight stages, risk gates, nontrivial evidence shape).

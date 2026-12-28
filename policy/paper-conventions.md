@@ -88,7 +88,7 @@ Class access and load order are two things in `paper-plugin.yml`: `join-classpat
 - **With `OMIT`, check when you use it.** Paper promises no order, so a check done once in `onEnable` can come too early. Check `isPluginEnabled` at each use, or set up listeners and the like with SneakyUtils [`Plugins.whenEnabled(owner, pluginName, action)`](https://github.com/Team-Sneakymouse/SneakyUtils#other-plugins-without-a-load-order), which runs the action once the other plugin is enabled.
 - **A loop is fixed by taking an order out**, not by dropping the dependency and using [reflection](#reflection). Take out one that neither startup nor shutdown needs: a `BEFORE` that can be `OMIT`, or a `depend` or `softdepend` of a plugin that is no longer used. When every order in the loop is needed, move a startup call of a plugin with a `paper-plugin.yml` to `Plugins.whenEnabled`, and then its order can go.
 
-`plugin.yml` can't separate the two: `depend` and `softdepend` give class access and order. A plugin that has one keeps it; don't convert it to `paper-plugin.yml` for this.
+`plugin.yml` can't separate the two: `depend` and `softdepend` give class access and order. Our remaining `plugin.yml` plugins are being converted one by one. Don't convert one along the way in another change: it is a change of its own, see [Converting a plugin.yml plugin](./converting-plugin-yml.md).
 
 Mother Mouse refuses to deliver a jar that closes a loop on the server, and a lom-release run fails when its plugin set has one. Both messages name the loop. A jar they can't read is left out of the check and named in the delivery message or the run's report.
 
