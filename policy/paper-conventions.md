@@ -89,7 +89,7 @@ Class access and load order are two things in `paper-plugin.yml`: `join-classpat
 
 `plugin.yml` can't separate the two: `depend` and `softdepend` give class access and order. A plugin that has one keeps it; don't convert it to `paper-plugin.yml` for this. If its order is part of a loop, take the order out of a `paper-plugin.yml` in the loop. Paper also drops a `plugin.yml` plugin's `depend` or `softdepend` order towards a plugin that names it with class access itself, with `load: OMIT` too.
 
-A lom-release run fails when its plugin set has a loop, and names it.
+Mother Mouse refuses to deliver a jar that closes a loop on the server, and a lom-release run fails when its plugin set has one. Both messages name the loop.
 
 ## Reflection
 
