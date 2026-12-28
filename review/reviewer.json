@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    { "file": "review/rules/database.md", "when": ["**/resources/db/migrations/**"] },
+    { "file": "review/rules/paper.md", "when": ["**/*.kt", "**/*.java"] },
+    { "file": "review/rules/services.md", "when": ["**/*.kt", "**/*.java"] },
+    { "file": "review/rules/items.md", "when": ["**/*.kt", "**/*.java", "**/*item*.yml", "**/*item*/**/*.yml"] },
+    {
+      "file": "review/rules/build.md",
+      "when": ["**/*.gradle", "**/*.gradle.kts", "**/gradle.properties", ".github/workflows/**", "**/plugin.yml", "**/paper-plugin.yml"]
+    }
+  ]
+}

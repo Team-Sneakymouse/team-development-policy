@@ -42,6 +42,7 @@ Agents in enrolled projects: read the documents below whose condition matches th
 - [Adapter design](adapters/README.md): discovery adapters and sibling-checkout source of truth.
 - [Installer design](installer/DESIGN.md): pointer + bootstrap enrollment; `installer/sync-stubs.ps1` or `installer/sync-stubs.sh` rewrites the stubs in enrolled projects (dry run by default).
 - [Project context example](examples/project-context.md): local facts, not duplicated team policy.
+- [Rules for the PR reviewer](review/README.md): what the automatic reviewer checks in enrolled repositories. When you change a page in `policy/`, update the rules in `review/rules/` that link to it in the same PR.
 - [Review scenarios](review/scenarios.md): human/agent behavioral acceptance checks.
 - [Approval checklist](review/approval.md): pilot vs general enrollment gates.
 
