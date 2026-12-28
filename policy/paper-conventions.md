@@ -66,9 +66,34 @@ Every custom item a player can hold is a registered SneakyItems magic item (stam
 
 Use SneakyUtils `PlayerUtil.canTarget(player)` for who may be hit, pulled, drained, randomly chosen, or counted in an AOE/prey pool. Default excludes Creative; Spectator is never eligible; keep self-ability gates, item-consume creative exemptions, and viewer `canSee` separate. Known product exceptions (Knives Knife Fairy visits; Haunted station wait/kit/call) and anti-patterns are in [target eligibility](./sneakyutils.md#player-eligibility-for-targeted-and-random-effects).
 
+## Plugin dependencies
+
+Class access and load order are two things in `paper-plugin.yml`: `join-classpath: true` lets you use the other plugin's classes, `load` asks Paper for an order. Every order between two plugins can become part of a loop with others, and Paper sometimes crashes on a loop ("Circular plugin loading detected"). So ask for an order only where startup or shutdown needs it.
+
+- **Declare every plugin whose classes you use**, with `join-classpath: true`. Without the entry the class is missing at runtime (`NoClassDefFoundError`), or it is found only because some other dependency happens to declare it, until that one changes.
+- **Another feature plugin** gets this entry by default:
+
+  ```yaml
+  dependencies:
+    server:
+      SneakyNPCs:
+        load: OMIT
+        required: false
+        join-classpath: true
+  ```
+
+- **`load: BEFORE`** only if your plugin really calls the other one in its constructor, `onLoad`, `onEnable` or `onDisable`. Shutdown counts because Paper disables plugins in reverse load order. Say in a comment on the entry what needs it. A call that can wait until the other plugin is enabled doesn't need `BEFORE`: use `Plugins.whenEnabled`, below.
+- **Base and third-party plugins may stay `BEFORE`.** Base plugins are SneakyUtils, SneakyDB, SneakyVariables, SneakyItems, SneakyCharacterManager, SneakyDiagnostics and SneakyEconomy. A base plugin never orders itself after a feature plugin.
+- **With `OMIT`, check when you use it.** Paper promises no order, so a check done once in `onEnable` can come too early. Check `isPluginEnabled` at each use, or set up listeners and the like with SneakyUtils [`Plugins.whenEnabled(owner, pluginName, action)`](https://github.com/Team-Sneakymouse/SneakyUtils#other-plugins-without-a-load-order), which runs the action once the other plugin is enabled.
+- **A loop is fixed by taking an order out**, not by dropping the dependency and using [reflection](#reflection).
+
+`plugin.yml` can't separate the two: `depend` and `softdepend` give class access and order. A plugin that has one keeps it; don't convert it to `paper-plugin.yml` for this. If its order is part of a loop, take the order out of a `paper-plugin.yml` in the loop. Paper also drops a `plugin.yml` plugin's `depend` or `softdepend` order towards a plugin that names it with class access itself, with `load: OMIT` too.
+
+Mother Mouse refuses to deliver a jar that closes a loop on the server, and a lom-release run fails when its plugin set has one. Both messages name the loop.
+
 ## Reflection
 
-Use compile-time imports and Gradle dependencies (`compileOnly` / soft `depend`) instead of `Class.forName`, `getMethod`/`getDeclaredMethod`, or MethodHandles for any type you can resolve at build time. Soft optional plugins that publish artifacts still use imports plus runtime enablement checks, not reflective lookup. Placeholder expansion goes through SneakyUtils `PlaceholderUtil` rather than local PAPI reflection or a local PAPI compile dependency solely for `setPlaceholders`. **NMS / CraftBukkit packet and entity internals may keep reflective lookup** — those surfaces are volatile across Minecraft versions and typed imports win little over the existing update burden. Outside NMS, reserve reflection for unpublished foreign APIs with no practical typed alternative, and put a comment at every lookup that says why the class can't be imported (no published API or artifact, or private internals) and what happens when the class or member is missing: a broken lookup only shows at runtime. See [cross-plugin contracts](./paper-plugin-maintainability.md#cross-plugin-contracts) and [placeholders](./sneakyutils.md#placeholders).
+Use compile-time imports and Gradle dependencies (`compileOnly` plus a [declared dependency](#plugin-dependencies)) instead of `Class.forName`, `getMethod`/`getDeclaredMethod`, or MethodHandles for any type you can resolve at build time. Soft optional plugins that publish artifacts still use imports plus runtime enablement checks, not reflective lookup. Placeholder expansion goes through SneakyUtils `PlaceholderUtil` rather than local PAPI reflection or a local PAPI compile dependency solely for `setPlaceholders`. **NMS / CraftBukkit packet and entity internals may keep reflective lookup** — those surfaces are volatile across Minecraft versions and typed imports win little over the existing update burden. Outside NMS, reserve reflection for unpublished foreign APIs with no practical typed alternative, and put a comment at every lookup that says why the class can't be imported (no published API or artifact, or private internals) and what happens when the class or member is missing: a broken lookup only shows at runtime. Avoiding a load-order loop is no reason for reflection: `load: OMIT` gives typed access without an order. See [cross-plugin contracts](./paper-plugin-maintainability.md#cross-plugin-contracts) and [placeholders](./sneakyutils.md#placeholders).
 
 ## Java / Kotlin
 

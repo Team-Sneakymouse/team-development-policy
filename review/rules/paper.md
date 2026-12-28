@@ -36,7 +36,11 @@ Text players see names other players by `PlayerUtil.getCharacterName(player)`, c
 
 ## paper-reflection
 
-A class that isn't NMS or CraftBukkit is imported (`compileOnly`, plus an enabled check for an optional plugin), not looked up with `Class.forName`, `getMethod`, `getDeclaredMethod` or MethodHandles. Exception: a comment at the lookup says why it can't be imported (no published API or artifact, or private internals) and what happens when the class or member is missing. [Policy](../../policy/paper-conventions.md#reflection), [contracts](../../policy/paper-plugin-maintainability.md#cross-plugin-contracts)
+A class that isn't NMS or CraftBukkit is imported (`compileOnly`, plus an enabled check for an optional plugin), not looked up with `Class.forName`, `getMethod`, `getDeclaredMethod` or MethodHandles. Exception: a comment at the lookup says why it can't be imported (no published API or artifact, or private internals) and what happens when the class or member is missing. Avoiding a load-order loop is no such reason. [Policy](../../policy/paper-conventions.md#reflection), [contracts](../../policy/paper-plugin-maintainability.md#cross-plugin-contracts)
+
+## paper-optional-plugin
+
+Code that uses a plugin declared with `load: OMIT` checks that it is enabled at the time of use, or runs through SneakyUtils `Plugins.whenEnabled(...)`; a check made only once in `onEnable` can come before the other plugin is enabled. [Policy](../../policy/paper-conventions.md#plugin-dependencies)
 
 ## paper-api-types
 
