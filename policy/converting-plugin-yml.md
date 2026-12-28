@@ -10,7 +10,7 @@ Load when a change replaces a plugin's `plugin.yml` with a `paper-plugin.yml`. P
 2. **Move the descriptor.** Name, main class, `api-version`, `provides` and permissions, with their defaults, descriptions and children, stay as they are. In `build.gradle.kts`, `filesMatching("plugin.yml")` in `processResources` becomes `paper-plugin.yml`, or the version stays a placeholder. Tests that read `plugin.yml` follow too.
 3. **Register the commands in code**, [below](#commands).
 4. **Decide every dependency from the code**, [below](#dependencies).
-5. **Look at each lookup by name** (`Class.forName`, `loadClass`, `getMethod`). A plugin with a published artifact gets an import and a declaration instead. [Reflection](./paper-conventions.md#reflection) says which lookups may stay.
+5. **Look at each lookup by name** (`Class.forName`, `loadClass`, `getMethod`). A plugin with a published artifact gets an import and a declaration instead. [Reflection](./paper-conventions.md#reflection) says which lookups may stay, and [Java and Kotlin](./paper-plugin-maintainability.md#language-java-and-kotlin) what to watch for with an API in Kotlin.
 6. **Compare old and new** on a local server, [below](#compare).
 
 ## Commands
@@ -34,10 +34,12 @@ A `paper-plugin.yml` has no commands, and `getCommand(...)` throws in `onEnable`
 | Uses its classes, and it has a `plugin.yml` itself and needs this plugin while starting or stopping | `load: AFTER`, with a comment that says what |
 
 - Every entry has `join-classpath: true`, and `required: true` for a plugin from `depend`, `required: false` for all others.
-- **Add no order the old descriptor didn't have.** A plugin it didn't name gets `OMIT` or `AFTER` and an `isPluginEnabled` check at each use, also for a call while starting or stopping: the plugin has worked without that order, and a new one can close a loop.
+- **Add no order the old descriptor didn't have**, also where another policy page suggests `BEFORE`: a new one can close a loop. A plugin it didn't name gets `OMIT`. A call to it at startup waits until it is enabled ([below](#dependencies-that-hide)), every other one, shutdown included, asks `isPluginEnabled` first. `AFTER` is no new order: it gives back the one the other plugin's `plugin.yml` asks for.
 - [Base and third-party plugins](./paper-conventions.md#plugin-dependencies) from the old lists may keep `BEFORE` without a comment.
 - A lookup that stays and goes through the other plugin's own class loader needs no entry.
-- For the last row, read the startup and shutdown code of each `plugin.yml` plugin you declare: naming it takes away the order it had.
+- For the last row, read the startup and shutdown code of each `plugin.yml` plugin you declare: naming it takes away the order it had. A plugin that is already converted counts as one with a `plugin.yml` as long as a server still runs its old version.
+
+### Dependencies that hide
 
 What the code does isn't always visible in `onEnable`:
 
@@ -57,4 +59,4 @@ Start the old and the new jar on local servers, once with the optional plugins a
 
 A comparison from outside can't show a feature that a check done too early has switched off, or an `OMIT` that only works because the order happens to fit. Read the code for those two.
 
-Done when: old and new show no difference a player or admin could notice, every order that needs a comment has one, the build passes with the class access check, Mother Mouse has delivered the jar (it refuses one that closes a load-order loop), and the report lists what only the game can show.
+Done when: old and new show no difference a player or admin could notice, every order that needs a comment has one, the build passes with the class access check, and the report lists what only the game can show. After publishing, Mother Mouse's message says that the jar was delivered: it refuses one that closes a load-order loop.
