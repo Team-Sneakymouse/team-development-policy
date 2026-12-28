@@ -71,7 +71,7 @@ Use SneakyUtils `PlayerUtil.canTarget(player)` for who may be hit, pulled, drain
 Class access and load order are two things in `paper-plugin.yml`: `join-classpath: true` lets you use the other plugin's classes, `load` asks Paper for an order. Every order between two plugins can become part of a loop with others, and Paper sometimes crashes on a loop ("Circular plugin loading detected"). So ask for an order only where startup or shutdown needs it.
 
 - **Declare every plugin whose classes you use**, with `join-classpath: true`. Without the entry, a plugin with a `paper-plugin.yml` misses the class at runtime (`NoClassDefFoundError`), or it is found only because some other dependency happens to declare it, until that one changes. This goes for `Class.forName("...")` too. The shared publish workflow fails the build of such a plugin when it uses an undeclared plugin's classes, and prints the lines to add; a plugin with a `plugin.yml` gets a warning ([class access](https://github.com/Team-Sneakymouse/ci#class-access)).
-- **Another feature plugin** gets this entry by default (`OMIT` is also what Paper assumes when `load` is missing; write it out):
+- **Another feature plugin** gets this entry by default (`OMIT` is also what Paper assumes when `load` is missing). `required: true` is for a plugin yours can't work without:
 
   ```yaml
   dependencies:
@@ -84,13 +84,13 @@ Class access and load order are two things in `paper-plugin.yml`: `join-classpat
 
 - **`load: BEFORE`** only if your plugin really calls the other one in its constructor, `onLoad`, `onEnable` or `onDisable`. Shutdown counts because Paper disables plugins in reverse load order. Say in a comment on the entry what needs it. A call that can wait until the other plugin is enabled doesn't need `BEFORE`: use `Plugins.whenEnabled`, below.
 - **Base and third-party plugins may stay `BEFORE`.** Base plugins are SneakyUtils, SneakyDB, SneakyVariables, SneakyItems, SneakyCharacterManager, SneakyDiagnostics and SneakyEconomy. A base plugin never orders itself after a feature plugin.
-- **`load: AFTER` towards a `plugin.yml` plugin that needs yours at startup.** Paper drops the `depend` or `softdepend` order of a `plugin.yml` plugin towards every plugin that names it with class access, whatever `load` says. So when you declare such a plugin, and it calls yours while starting or stopping, `AFTER` gives that order back: it loads after you.
+- **`load: AFTER` towards a `plugin.yml` plugin that needs yours at startup or shutdown.** Paper drops the `depend` or `softdepend` order of a `plugin.yml` plugin towards every plugin that names it with class access, whatever `load` says. So when you declare such a plugin, and it calls yours while starting or stopping, `AFTER` gives that order back: it loads after you.
 - **With `OMIT`, check when you use it.** Paper promises no order, so a check done once in `onEnable` can come too early. Check `isPluginEnabled` at each use, or set up listeners and the like with SneakyUtils [`Plugins.whenEnabled(owner, pluginName, action)`](https://github.com/Team-Sneakymouse/SneakyUtils#other-plugins-without-a-load-order), which runs the action once the other plugin is enabled.
-- **A loop is fixed by taking an order out**, not by dropping the dependency and using [reflection](#reflection). Take out one that neither startup nor shutdown needs: a `BEFORE` that can be `OMIT`, or a `depend` or `softdepend` of a plugin that is no longer used. When every order in the loop is needed, move one startup call to `Plugins.whenEnabled`, and then its order can go.
+- **A loop is fixed by taking an order out**, not by dropping the dependency and using [reflection](#reflection). Take out one that neither startup nor shutdown needs: a `BEFORE` that can be `OMIT`, or a `depend` or `softdepend` of a plugin that is no longer used. When every order in the loop is needed, move a startup call of a plugin with a `paper-plugin.yml` to `Plugins.whenEnabled`, and then its order can go.
 
 `plugin.yml` can't separate the two: `depend` and `softdepend` give class access and order. A plugin that has one keeps it; don't convert it to `paper-plugin.yml` for this.
 
-Mother Mouse refuses to deliver a jar that closes a loop on the server, and a lom-release run fails when its plugin set has one. Both messages name the loop, and name the jars they could not read and so left out.
+Mother Mouse refuses to deliver a jar that closes a loop on the server, and a lom-release run fails when its plugin set has one. Both messages name the loop. A jar they can't read is left out of the check and named in the delivery message or the run's report.
 
 ## Reflection
 
