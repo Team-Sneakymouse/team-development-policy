@@ -29,6 +29,8 @@ From the body alone, a reviewer should learn what changed, how it is known to wo
 <remaining risks, what merging triggers, how to roll back>
 ```
 
+A script checks every PR body in the organization for the headings `Summary`, `Evidence` and `Merge danger` and the lines `Risk tier:`, `Door:` and `Blast radius:`, each filled in, and comments when one is missing. Don't rename them here without changing the script, which LoM Operations maintains.
+
 ## Size it to the risk
 
 Take the tier from [scope and testing](./scope-and-testing.md).
