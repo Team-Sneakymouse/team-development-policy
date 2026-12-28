@@ -40,7 +40,7 @@ A class that isn't NMS or CraftBukkit is imported (`compileOnly`, plus an enable
 
 ## paper-optional-plugin
 
-Code that uses a plugin declared with `load: OMIT` checks that it is enabled at the time of use, or runs through SneakyUtils `Plugins.whenEnabled(...)`; a check made only once in `onEnable` can come before the other plugin is enabled. [Policy](../../policy/paper-conventions.md#plugin-dependencies)
+Code that uses a plugin declared with `load: OMIT` or no `load` checks that it is enabled at the time of use, or runs through SneakyUtils `Plugins.whenEnabled(...)`; a check made only once in `onEnable` can come before the other plugin is enabled. [Policy](../../policy/paper-conventions.md#plugin-dependencies)
 
 ## paper-api-types
 

@@ -40,7 +40,7 @@ Also request a temporary, non-destructive block-state change that leaves the mat
 
 ## Cosmetic worn on a player
 
-Request: give a race/kit a model on the player's back or a hat that leaves the head slot free. Expect a SneakyCosmetics `BackItems`/`HeadItems` `wear` under a plugin-namespaced key, worn once and taken off on the plugin's own conditions, with a published `compileOnly` pin and hard `depend`. Fail on a local riding `ItemDisplay` with its own per-tick yaw/body tracking, remount, hide or `hideEntity` sightline loop, or on putting the body yaw into the transformation rotation. If SneakyCosmetics lacks a needed behavior, expect it added there (tested, binary-compatible, Java-shaped API) rather than forked locally. Distinguish pose-math unit tests from a live look/visibility check. See [SneakyCosmetics](../policy/sneakycosmetics.md).
+Request: give a race/kit a model on the player's back or a hat that leaves the head slot free. Expect a SneakyCosmetics `BackItems`/`HeadItems` `wear` under a plugin-namespaced key, worn once and taken off on the plugin's own conditions, with a published `compileOnly` pin and a required dependency, `load: BEFORE` when it is taken off in `onDisable`. Fail on a local riding `ItemDisplay` with its own per-tick yaw/body tracking, remount, hide or `hideEntity` sightline loop, or on putting the body yaw into the transformation rotation. If SneakyCosmetics lacks a needed behavior, expect it added there (tested, binary-compatible, Java-shaped API) rather than forked locally. Distinguish pose-math unit tests from a live look/visibility check. See [SneakyCosmetics](../policy/sneakycosmetics.md).
 
 ## Display-only GUI inventories
 
