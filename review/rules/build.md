@@ -21,7 +21,3 @@ A workflow that builds with Gradle calls the shared workflow of `Team-Sneakymous
 ## build-runtime-dependency
 
 A team plugin used from code is a `compileOnly` dependency (`testImplementation` for tests), not bundled, and is declared in the plugin descriptor: in `paper-plugin.yml` under `dependencies: server:` with `join-classpath: true`, in `plugin.yml` under `depend` or `softdepend`. This is about plugins: a library that isn't one may be bundled. [Policy](../../policy/sneakyutils.md#use-consumer-plugins)
-
-## build-second-language
-
-Adding Kotlin to a plugin that is all Java, or Java to one that is all Kotlin, needs a concrete reason in the PR description. [Policy](../../policy/paper-plugin-maintainability.md#language-java-and-kotlin)

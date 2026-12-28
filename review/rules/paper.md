@@ -12,7 +12,7 @@ Where a plugin has a reload path, new config fields, caches, tasks and listeners
 
 ## paper-database
 
-In a plugin with `db/migrations/`, those scripts are the only place its schema is defined: no `CREATE TABLE` or other DDL in code. The plugin uses its tables only after the future of `migrate(...)` completes, starts nothing that needs them when it fails, and doesn't touch another plugin's tables during its own enable. [Policy](../../policy/database-migrations.md#how-it-works)
+In a plugin with `db/migrations/`, those scripts are the only place its schema is defined: no `CREATE TABLE` or other DDL in code. The plugin uses its tables only after the future of `migrate(...)` completes, starts nothing that needs them when it fails, and doesn't touch another plugin's tables during its own enable. [Policy](../../policy/database-migrations.md#writing-a-script), [startup](../../policy/database-migrations.md#how-it-works), [other tables](../../policy/database-migrations.md#versions-and-rollouts)
 
 ## paper-boss-bar
 
@@ -44,7 +44,7 @@ An API that other plugins call (an `api` package, or what the README offers othe
 
 ## paper-language
 
-New code uses the language of the package it joins, and existing code isn't converted only to switch languages. [Policy](../../policy/paper-plugin-maintainability.md#language-java-and-kotlin)
+New code uses the language of the package it joins, and existing code isn't converted only to switch languages. The first Kotlin in a plugin that is all Java, or the first Java in one that is all Kotlin, needs a concrete reason in the PR description. [Policy](../../policy/paper-plugin-maintainability.md#language-java-and-kotlin)
 
 ## paper-docs
 

@@ -2,7 +2,7 @@
   "version": 1,
   "rules": [
     { "file": "review/rules/database.md", "when": ["**/resources/db/migrations/**"] },
-    { "file": "review/rules/paper.md", "when": ["**/*.kt", "**/*.java"] },
+    { "file": "review/rules/paper.md", "when": ["**/*.kt", "**/*.java", "**/config.yml"] },
     { "file": "review/rules/services.md", "when": ["**/*.kt", "**/*.java"] },
     { "file": "review/rules/items.md", "when": ["**/*.kt", "**/*.java", "**/*item*.yml", "**/*item*/**/*.yml"] },
     {
