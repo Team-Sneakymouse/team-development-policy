@@ -12,7 +12,7 @@ When editing a Team-Sneakymouse Paper plugin:
 4. Keep domain-specific helpers in the consumer. Thin wrappers that call SneakyUtils and add plugin-only behavior are fine; duplicated TextUtility/InventoryUtility implementations are not. One class is meant to be copied where SneakyUtils isn't a required dependency: `ExecutorCommand`, see [Converting a plugin.yml plugin](./converting-plugin-yml.md#commands).
 5. Any plugin that causes block damage or makes any temporary change to block state must use `SneakyUtils.getAlteredBlockManager()` for shared tracking and restoration. This is not limited to MagicSpells or spells; a facade is acceptable only when it delegates to the same shared manager. See [block damage and restoration](#block-damage-and-restoration).
 
-Done when: the consumer builds against a published artifact, declares the runtime dependency, and has no fresh duplicate of a shared util already in SneakyUtils.
+Done when: the consumer builds against a published artifact, declares the runtime dependency, and has no fresh duplicate of a shared util already in SneakyUtils, apart from the copy item 4 allows.
 
 ## Shared triggers and passive replacement
 
