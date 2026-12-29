@@ -20,7 +20,11 @@ A workflow that builds with Gradle calls the shared workflow of `Team-Sneakymous
 
 ## build-runtime-dependency
 
-A team plugin used from code is a `compileOnly` dependency (`testImplementation` for tests), not bundled, and is declared in `paper-plugin.yml` under `dependencies: server:` with `join-classpath: true`. A plugin whose classes are looked up with a plain `Class.forName("...")` is declared there too. A new plugin has a `paper-plugin.yml`, never a `plugin.yml`; in one that still has a `plugin.yml`, `depend` or `softdepend` is right until it is converted in a change of its own. This is about plugins: a library that isn't one may be bundled. [Policy](../../policy/sneakyutils.md#use-consumer-plugins), [dependencies](../../policy/paper-conventions.md#plugin-dependencies)
+A team plugin used from code is a `compileOnly` dependency (`testImplementation` for tests), not bundled, and is declared in `paper-plugin.yml` under `dependencies: server:` with `join-classpath: true` (in a plugin that still has a `plugin.yml`: under `depend` or `softdepend`). A plugin whose classes are looked up with a plain `Class.forName("...")` is declared there too. This is about plugins: a library that isn't one may be bundled. [Policy](../../policy/sneakyutils.md#use-consumer-plugins), [dependencies](../../policy/paper-conventions.md#plugin-dependencies)
+
+## build-descriptor
+
+A new plugin has a `paper-plugin.yml`, not a `plugin.yml`. [Policy](../../policy/paper-conventions.md#plugin-dependencies)
 
 ## build-load-order
 

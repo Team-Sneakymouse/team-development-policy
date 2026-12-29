@@ -8,7 +8,7 @@ When editing a Team-Sneakymouse Paper plugin:
 
 1. Prefer existing `com.sneakyutils.util.*` APIs (and managers such as `AlteredBlockManager`) over new local copies of the same helper.
 2. Depend with `compileOnly("io.github.team-sneakymouse:sneakyutils:<published-version>")` from `https://maven.sneakyrp.com/sneakymouse` ([Maven access](./maven-access.md)). Use the newest published version from Maven metadata ([choosing a version](./maven-access.md#choosing-a-version)) — do not invent coordinates.
-3. Declare `SneakyUtils` in `paper-plugin.yml` under `dependencies: server:` with `load: BEFORE`, `join-classpath: true` and, unless your plugin works without it, `required: true`, so its classes and manager memory exist at runtime.
+3. Declare `SneakyUtils` in `paper-plugin.yml` under `dependencies: server:` with `load: BEFORE`, `join-classpath: true` and `required: true` (`false` if your plugin works without it), so its classes and manager memory exist at runtime.
 4. Keep domain-specific helpers in the consumer. Thin wrappers that call SneakyUtils and add plugin-only behavior are fine; duplicated TextUtility/InventoryUtility implementations are not. One class is meant to be copied where SneakyUtils isn't a required dependency: `ExecutorCommand`, see [Converting a plugin.yml plugin](./converting-plugin-yml.md#commands).
 5. Any plugin that causes block damage or makes any temporary change to block state must use `SneakyUtils.getAlteredBlockManager()` for shared tracking and restoration. This is not limited to MagicSpells or spells; a facade is acceptable only when it delegates to the same shared manager. See [block damage and restoration](#block-damage-and-restoration).
 
@@ -158,7 +158,7 @@ Do **not** implement `DisplayOnlyInventoryHolder` or register a menu-inventory s
 ### Consumer checklist
 
 - Depend on published SneakyUtils (for the marker) and, when registering a skip predicate, on SneakyItems' public API.
-- Declare each plugin you use of the two in `paper-plugin.yml` with `load: BEFORE` and `join-classpath: true`.
+- Declare SneakyUtils as [above](#use-consumer-plugins), and SneakyItems the same way.
 - Prefer contributing shared menu helpers to SneakyUtils only when a second plugin needs the same creation/skip pattern; until then, copy the MenuSpell / `DisplayOnlyInventoryHolder` pattern locally.
 
 Done when: every new or touched display-only GUI opens a location-free virtual container, is skipped by `SneakyItemsHooks.isMenuInventory`, cancels real-item transfers into GUI slots, and leaves storage UIs unmarked.
